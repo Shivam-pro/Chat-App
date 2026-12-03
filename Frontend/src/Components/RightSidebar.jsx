@@ -15,17 +15,16 @@ const RightSidebar = () => {
     );
   },[messages])
 
-
   return (
     <div className={`${page === "media" ? "flex" : "hidden"} md:flex flex-col bg-(--border) rounded-lg py-2 px-4 h-full overflow-scroll relative`}>
       <i className="fa-solid fa-arrow-left absolute top-4 block! md:hidden!" onClick={()=>setPage("chatcontainer")}></i>
       <div className='flex flex-col gap-2 items-center py-4 px-5'>
-        <img src={selectedChat.isGroup ? selectedChat.groupProfilePic : selectedChat.participant.find((user) => user._id !== authUser._id)?.profilePic || assets.profile} className='h-30 w-30 rounded-full' alt="" />
+        <img src={selectedChat.isGroup ? selectedChat.groupProfilePic : selectedChat.participant.find((p) => p.user._id !== authUser._id)?.user?.profilePic || assets.profile} className='h-30 w-30 rounded-full' alt="" />
         <div className='flex items-center gap-2 text-xl'>
           {onlineUsers.includes(selectedChat._id) && <div className='h-2 w-2 bg-green-500 rounded-2xl'></div>}
-          <h1>{selectedChat.isGroup ? selectedChat.name : selectedChat.participant.find((user) => user._id !== authUser._id)?.fullName}</h1>
+          <h1>{selectedChat.isGroup ? selectedChat.name : selectedChat.participant.find((p) => p.user._id !== authUser._id)?.user?.fullName}</h1>
         </div>
-        <h3 className='text-sm'>{selectedChat.isGroup ? selectedChat.name : selectedChat.participant.find((user) => user._id !== authUser._id)?.bio}</h3>
+        <h3 className='text-sm'>{selectedChat.isGroup ? selectedChat.name : selectedChat.participant.find((p) => p.user._id !== authUser._id)?.user?.bio}</h3>
       </div>
       <hr className='text-(--text)' />
       <h1 className='my-2'>Media</h1>
